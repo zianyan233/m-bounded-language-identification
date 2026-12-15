@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using the results, formalization or verification code."
+type: software
+title: "Language identification under bounded displacement"
+version: "1.0.0"
+authors:
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
+    website: "https://github.com/zianyan233"
+license: MIT
+abstract: "A necessary and sufficient finite tell-tale criterion for language identification under bounded displacement, with a Lean 4 proof and exact deterministic checks. The paper addresses the question preceding Theorem 37 in Appendix D.1 of Mehrotra, Velegkas, Yu and Zhou at COLT 2026."
+keywords:
+  - identification in the limit
+  - formal languages
+  - learning theory
+  - bounded displacement
+  - Lean 4
+preferred-citation:
+  type: generic
+  title: "Language identification under bounded displacement"
+  authors:
+    - family-names: Wang
+      given-names: Yuanhongde
+      orcid: "https://orcid.org/0009-0002-0915-1481"
+  year: 2026
+  version: "1.0.0"
+  notes: "Independent AI-assisted preprint. Source problem in COLT 2026, PMLR 336, 5053–5112, Appendix D.1."

@@ -1,0 +1,10 @@
+Ambient size 6, monotone budgets 132, subsets with budgets 8448
+Feasible pairs 3099, legal histories 103497, continuations checked 87066
+Size 7, exact cap vectors 19, snapshot tests 670320
+Orders with exceptions 94088, initially or temporarily rejected then repaired 94088
+Elapsed-clock legal prefix extensions 516, padding entries 198
+Finite-gap dilation comparisons 2880, exact ties 510
+Cutoff sequences at 1 and 2 checked for k = 1,...,199
+Countable-family learner decisions 28800, including a necessary nonempty witness
+Independent adversarial splices with full prefix restored 4650
+PASS

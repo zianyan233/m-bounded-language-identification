@@ -1,0 +1,11 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ℹ [644/645] Built Displacement (2.0s)
+info: Displacement.lean:517:0: 'Displacement.characterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Displacement.lean:518:0: 'Displacement.room_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Displacement.lean:519:0: 'Displacement.repeats' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Displacement.lean:520:0: 'Displacement.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Displacement.lean:521:0: 'Displacement.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Displacement.lean:522:0: 'Displacement.locking' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Displacement.lean:523:0: 'Displacement.continuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Displacement.lean:524:0: 'Displacement.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (645 jobs).

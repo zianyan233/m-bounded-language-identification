@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,booktabs,fancyhdr}
+\usepackage[expansion=false]{microtype}
+\definecolor{ink}{RGB}{18,66,88}
+\usepackage[colorlinks=true,allcolors=ink,pdftitle={Language identification under bounded displacement},pdfauthor={Yuanhongde Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\sat}{\preceq_B}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Language identification under bounded displacement}
+\fancyhead[R]{\small\color{ink}Yuanhongde Wang}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Language identification under\\[3pt] bounded displacement\par}
+\medskip
+{\large Yuanhongde Wang}\\[3pt]
+{\small Independent preprint \quad 15 December 2026}
+\end{center}
+
+\begin{abstract}
+Suppose the $n$th distinct example of an unknown language eventually
+has rank at most $Mn$ in that language. Which countable families admit
+identification in the limit? We answer the question of Mehrotra, Velegkas,
+Yu and Zhou (COLT 2026). A finite tell-tale for $L$ need exclude only
+proper sublanguages whose $j$th word has rank at most $Mj$ in $L$ for
+\emph{every} $j$. A learner can test all these inequalities on the set of
+examples so far. The exact bound at small indices matters even though
+presentations can violate it finitely often. We give the effective version,
+characterize the alternative clock that counts repetitions, and realize
+both open and closed cutoffs by families of cofinite languages.
+\end{abstract}
+
+\section{The criterion}
+
+Mehrotra et al.~\cite[Appendix D.1, p.~46]{MVYZ} ask for a characterization
+of identification against $M$-bounded adversaries. As in their
+identification game (p.~2 and Theorem~37), the adversary presents the whole
+target and nothing outside it. The learner must stabilize at its correct
+index. Queries may concern the collection but cannot access the target directly.
+
+Write $\N=\{1,2,\ldots\}$. Fix an ordering $u_1,u_2,\ldots$ of a countable universe. Write each
+infinite language $L$ in induced order as $\ell_1,\ell_2,\ldots$, with
+$L[t]=\{\ell_1,\ldots,\ell_t\}$ and $\rk_L(\ell_j)=j$.
+Let $\cL=(L_i)_{i\ge1}$ be a countable family. One can repeat entries to
+represent a finite family. We use the least index for each language.
+The empty family is vacuous.
+
+Let $B$ be a nondecreasing integer function on the positive integers with
+$B(n)\ge n$. Definition~33 of~\cite{MVYZ} gives the case
+$B(n)=\floor{Mn}$, $M\ge1$. A presentation of $K$ lists every word
+of $K$ once. It is \emph{admissible} if $x_n\in K[B(n)]$ for all
+sufficiently large $n$. The learner sees just $x_1,\ldots,x_n$ at
+round $n$. Neither the target nor a bound on the exceptional prefix is
+given. We first use this distinct-example clock, which also covers deletion
+of repeats as in~\cite[Appendix F.6]{MVYZ}. Section~\ref{sec:rep} treats
+repetitions counted in elapsed time.
+
+For $K\subseteq L$, let $k_1,k_2,\ldots$ list $K$ in order. Define
+\begin{equation}\label{eq:fit}
+ K\sat L \quad\Longleftrightarrow\quad
+ |K\cap L[B(j)]|\ge j\ \ (\forall j\ge1)
+ \quad\Longleftrightarrow\quad
+ \rk_L(k_j)\le B(j)\ \ (\forall j\ge1).
+\end{equation}
+Both tests say that the first $B(j)$ words of $L$ contain the first $j$
+words of $K$.
+
+\begin{theorem}\label{thm:main}
+A learner identifies $\cL$ on all admissible presentations if and only if
+each $L\in\cL$ has a finite $T_L\subseteq L$ such that
+\begin{equation}\label{eq:tale}
+ K\in\cL,\qquad T_L\subseteq K\subseteq L,\qquad K\sat L
+ \quad\Longrightarrow\quad K=L .
+\end{equation}
+When this holds, a learner using just the set of words observed so far suffices.
+\end{theorem}
+
+Here a learner is a causal rule, without an effectiveness restriction.
+Section~\ref{sec:eff} characterizes computable learners as well.
+In Angluin's tell-tale criterion~\cite{A}, a witness must exclude all
+proper sublanguages in the family. The rank constraint in~\eqref{eq:fit}
+specifies exactly which competitors remain relevant in the present model.
+One can always enlarge $T_L$ to a finite canonical prefix of $L$.
+
+\section{Why the condition is necessary}
+
+Call a finite sequence \emph{legal for $L$} if it has distinct words
+and its $j$th word belongs to $L[B(j)]$ at each step. An infinite
+sequence is legal if every finite prefix is legal. Thus legality applies
+from the first step. A legal infinite sequence can still omit words.
+
+\begin{lemma}[Continuation]\label{lem:cont}
+For $K\subseteq L$, the following are equivalent.
+\begin{enumerate}
+\item $K\sat L$.
+\item Some presentation of $K$ is legal for $L$.
+\item Every finite sequence legal for $L$ and contained in $K$ extends
+to a presentation of $K$ legal for both languages.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The empty sequence gives the implication from the third assertion to the
+second. In the second assertion the first $j$ words lie in $K\cap L[B(j)]$
+by monotonicity. They are distinct, giving the first assertion.
+
+Assume the first assertion and fix the given prefix. At each subsequent
+step $j$, use the first as yet unused word of $K$. Its index in $K$ is
+at most $j$, since only $j-1$ words have been used. By~\eqref{eq:fit} its
+rank in $L$ is at most $B(j)$. The initial prefix is also legal for $K$,
+since $\rk_K(a)\le\rk_L(a)$ for $a\in K$. Taking the least missing
+word at each step eventually includes each fixed word of $K$.
+\end{proof}
+
+\begin{lemma}[Locking a prediction]\label{lem:lock}
+If a learner succeeds on every admissible presentation of $L$, some
+finite legal sequence $p$ for $L$ has the following property. At the end
+of every legal extension of $p$, including $p$ itself, the learner
+outputs $L$.
+\end{lemma}
+
+\begin{proof}
+Suppose no such $p$ exists. Starting from the empty sequence, append
+the least missing word of $L$, then take a finite legal extension ending
+in a wrong guess. This extension may add zero words after the forced
+append. The append is legal since at step $j$ its rank is at most
+$j\le B(j)$. Repeat. Each stage strictly increases the length, and after
+$s$ stages the first $s$ words of $L$ have appeared. The resulting
+presentation of $L$ is legal, and the learner errs at every stage end.
+Causality preserves these predictions on the infinite presentation.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:main}]
+Take $T_L$ to be the set of words in a locking sequence $p$.
+If $K$ satisfies the hypotheses of~\eqref{eq:tale}, Lemma~\ref{lem:cont}
+extends that very sequence to a presentation of $K$ legal for both
+languages. All predictions from $p$ onward give $L$. Success on $K$
+forces $K=L$.
+\end{proof}
+
+\section{A learner that repairs early failures}
+
+Write $S_n=\{x_1,\ldots,x_n\}$. At round $n$ consider the indices
+$i\le n$. Admit $i$ when it passes both tests below.
+\begin{align}
+ T_{L_i}\subseteq S_n &\subseteq L_i,\label{eq:consistent}\\
+ |S_n\cap L_i[B(j)]|&\ge j\qquad(1\le j\le n).\label{eq:capacity}
+\end{align}
+Output the least admitted index, using index $1$ if there is none.
+Equivalently, sort the $n$ words by the common universe order.
+Their successive ranks in the candidate language must be at most
+$B(1),\ldots,B(n)$. A failed test is recomputed on the next set.
+
+\begin{lemma}[Repair]\label{lem:repair}
+On an admissible presentation of $K$, the true language passes
+\eqref{eq:capacity} at every sufficiently large round.
+\end{lemma}
+\begin{proof}
+Choose $b$ so $x_t\in K[B(t)]$ for $t\ge b$. Increase $b$ to $c$
+so that $B(c)$ covers the finitely many ranks before the original
+$b$. This is possible since $B(c)\ge c$. For each $j\ge c$, the first
+$j$ inputs belong to $K[B(j)]$. Hence they provide the required $j$
+witnesses at every round $n\ge j$.
+
+For $j<c$, wait until all of $K[c]$ have appeared. Completeness gives
+a finite waiting time. From then on $K[j]\subseteq S_n\cap K[B(j)]$
+simultaneously for all these $j$.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:main}]
+The least true index eventually passes both tests by completeness and
+Lemma~\ref{lem:repair}. Suppose a candidate $L$ is admitted at unbounded
+times. Its witness is contained in $K$, and every word of $K$ eventually
+appears and stays in the data, so $K\subseteq L$. For each fixed $j$,
+take an admission at some $n\ge j$. Equation~\eqref{eq:capacity} yields
+$|K\cap L[B(j)]|\ge j$. Thus $K\sat L$, and~\eqref{eq:tale} gives $L=K$.
+Only finitely many indices precede the least true index. Each fails
+permanently after some round, proving stabilization.
+\end{proof}
+
+For example, take $B(j)=j$ and present positive integers in order
+$4,1,2,3,5,6,\ldots$. The first test at $j=1$ fails at round one and
+passes at round two. By round four all tests pass. Permanently rejecting
+a language on the first failed inequality would lose this target.
+
+\section{Which clock counts a repetition?}\label{sec:rep}
+
+The source permits duplicates in its definition of enumeration
+\cite[p.~2, footnote~1]{MVYZ}. Its Appendix F.6 discusses applying
+assumptions to first occurrences. These choices lead to two distinct
+mathematical statements.
+
+\begin{corollary}\label{cor:rep}
+If only first occurrences advance the clock, Theorem~\ref{thm:main}
+holds unchanged. If every occurrence advances the clock, identification
+is possible exactly when every $L$ has a finite $T_L\subseteq L$
+contained in no proper family sublanguage of $L$.
+\end{corollary}
+
+\begin{proof}
+For the first assertion, run the distinct-example learner at first
+occurrences and retain its prediction on repeats. For necessity, restrict
+to streams without duplicates.
+
+For elapsed time, a tell-tale excluding every proper sublanguage suffices
+by test~\eqref{eq:consistent} alone. Conversely the locking argument
+still works allowing repeats. Force the least missing word once per
+stage. The number of distinct observations so far is at most the number
+of steps, so this choice remains legal. Enlarge the locking content by
+$\ell_1$. If a family sublanguage $K\subseteq L$ contains this content,
+continue the lock by taking the least missing word of $K$ whenever it
+lies in $L[B(j)]$, repeating $\ell_1$ otherwise. Every fixed word
+eventually becomes eligible because $B(j)\ge j$. Induction on the
+canonical index in $K$ proves coverage. All steps are legal for both
+languages. The locked prediction forces $K=L$.
+\end{proof}
+
+In particular, when $M=1$ every family is identifiable on the distinct
+clock. Indeed $K\sat L$ then forces $K=L$. On the elapsed clock the
+family consisting of $\N$ and its one-point deletions already fails,
+as no finite subset of $\N$ excludes all the deletions.
+
+For completeness, if $0<M<1$, the distinct clock admits no complete
+presentation. Eventually the first $j$ distinct words would all have
+to lie among the first $\floor{Mj}<j$ words, once the bound covers the
+finite initial exceptions. On the elapsed clock ordinary tell-tales
+still characterize identification. Replace $\floor{Mj}$ by
+$\max(1,\floor{Mj})$, which changes only finitely many terms. In the
+locking argument repeat $\ell_1$ until the next forced word becomes
+eligible. This works because the modified bound tends to infinity.
+For $M\le0$ neither clock admits a complete presentation.
+
+\section{Effective learners and information access}\label{sec:eff}
+
+Assume the universe order is effective, membership in $L_i$ is uniformly
+decidable and $B$ is computable. The argument also works relative to
+a common oracle for these operations. For arbitrary real $M$ this spells
+out access to the integer cutoffs $\floor{Mj}$ when needed.
+
+\begin{theorem}\label{thm:eff}
+A total computable learner exists if and only if witnesses for the
+applicable criterion can be enumerated uniformly in the index. Each
+enumeration must have finite range and need not announce completion.
+\end{theorem}
+
+\begin{proof}
+Given the enumerators, replace each witness in~\eqref{eq:consistent}
+by the words printed in its first $n$ computation steps. Each individual
+approximation eventually stabilizes. Evaluate the finite rank tests, if
+needed, by counting membership up to each observed word in the universe
+order. The convergence proofs still apply, since only finitely many
+fixed indices through the least true one need stabilize. On the
+first-occurrence clock one can use the number of distinct examples for
+$n$.
+
+Conversely, given a successful learner, work separately and uniformly on
+each $L_i$. Starting from the empty history, append the least missing
+word and print it. Search over finite legal extensions, including the
+current history, for one on which the learner outputs a language different
+from $L_i$. A difference can be witnessed by a single word in the symmetric
+difference, so dovetail the searches over extensions and distinguishing
+words. When one is found, append its new entries, print them and repeat.
+All finite legality tests are decidable. Even if the indexing has
+duplicates, this search detects precisely semantic errors.
+
+If infinitely many stages finished, the resulting complete legal
+presentation would have infinitely many errors, as in Lemma~\ref{lem:lock}.
+Thus the search eventually runs forever on a locking history and only
+finitely many words are printed. Its content is the required witness.
+For the elapsed clock include the first word of $L_i$ in the output as
+well, as in Corollary~\ref{cor:rep}. For a first-occurrence learner use
+histories with no repetitions.
+\end{proof}
+
+For an arbitrary family the semantic construction can use membership and
+a table of its finite witnesses, each indexed by a candidate. This agrees
+with the restriction in~\cite[Appendix F.5]{MVYZ} that queries concern the
+collection alone. Theorem~\ref{thm:eff} specifies when uniform computation
+suffices. The existence of separate finite sets by itself supplies no
+uniform enumeration procedure.
+
+\section{Sharp cutoffs with density one}\label{sec:gap}
+
+One might try to replace \emph{every $j$} in~\eqref{eq:fit} by
+\emph{all sufficiently large $j$}, in keeping with Definition~33.
+A single missing interval shows why this changes the answer.
+Here the clock counts distinct examples.
+
+\begin{proposition}\label{prop:cut}
+For every real $r>1$ there are countable families of cofinite
+languages with respective sets of identifiable parameters $[1,r)$
+and $[1,r]$. The second construction works for $r=1$ as well.
+There is also a family identifiable for every finite $M\ge1$ with
+no ordinary tell-tale for $\N$.
+\end{proposition}
+
+\begin{proof}
+Include $\N$ and languages $K_k=\N\setminus\{k+1,\ldots,k+h_k\}$
+for consecutive integers $k\ge k_0\ge1$, where $h_k$ is a positive
+integer. Each $K_k$ has only finitely many proper sublanguages in the
+family, since $K_l$ contains $k+1$ for $l>k$. One separating word per
+proper sublanguage therefore gives an ordinary tell-tale.
+
+The $j$th word of $K_k$ equals $j$ up to $k$, then $j+h_k$.
+Consequently the largest ratio of ambient rank to index is
+\begin{equation}\label{eq:gap}
+ D_k=1+\frac{h_k}{k+1},
+\end{equation}
+attained at $j=k+1$. A witness for $\N$ exists precisely when only
+finitely many $k$ have $D_k\le M$. Indeed, an infinite set of such
+indices is unbounded and some associated $K_k$ contains any proposed
+finite witness. Conversely one can exclude finitely many competitors
+by including their respective missing words $k+1$.
+
+For $[1,r)$ take $h_k=\floor{(r-1)(k+1)}$, starting late enough to
+have $h_k\ge1$. Then $D_k\le r$ and $D_k\to r$. For $[1,r]$ take
+$h_k=\floor{(r-1)(k+1)}+1$. Now $D_k>r$ and $D_k\to r$. Finally
+$h_k=(k+1)^2$ gives $D_k\to\infty$. In all cases every finite subset
+of $\N$ lies in all sufficiently late $K_k$.
+\end{proof}
+
+Thus even at a fixed $M>1$, allowing each competitor its own exceptional
+prefix would let every $K_k$ pass the weakened test, as its rank ratio
+tends to one. The family with quadratic gaps disproves that criterion.
+At the opposite extreme $h_k=1$ gives the obstruction of
+\cite[Theorem~37]{MVYZ}, with the same failure for every $M>1$.
+
+\paragraph{Unknown finite bound.}
+In the semantic model, a single learner can handle all finite $M$ if and
+only if Theorem~\ref{thm:main} holds for each positive integer bound.
+For sufficiency, enumerate pairs of a candidate index and a positive
+integer $m$. At round $n$, test the first $n$ pairs with their own
+witnesses and budget $j\mapsto mj$, and choose the first passing pair.
+Some true pair with $m\ge M$ eventually passes. Every earlier false
+pair passes only finitely often, since the recurring-admission argument
+uses no bound on the actual stream. Return the canonical index of the
+selected language, so switches among equivalent true pairs are harmless.
+Necessity follows by restricting the adversary.
+
+\paragraph{Verification.}
+
+The Lean theorem \texttt{Displacement.characterization}
+quantifies over causal rules and families of infinite sets of natural
+numbers. Together with \texttt{room\_iff} and \texttt{repeats}, it proves
+Theorem~\ref{thm:main} and the elapsed-clock criterion for $B(n)\ge n$.
+The first-occurrence reduction, effective version and applications are
+proved on paper.
+
+The Python script compares the rank test with assignment search and all
+legal prefixes for all 132 monotone budgets $j\le B(j)\le6$ on six
+slots. Further checks cover repairs, repetitions and ties in~\eqref{eq:gap}.
+These finite checks play no role in the proof.
+
+\paragraph{Disclosure.}
+AI assistance was used for the proofs, writing, formalization and checks.
+This independent preprint addresses a question published at COLT 2026.
+
+\small\begin{thebibliography}{9}
+\bibitem{A}
+Dana Angluin.
+\href{https://www.sciencedirect.com/science/article/pii/S0019995880902855}{Inductive inference of formal languages from positive data}.
+\emph{Information and Control} \textbf{45}(2), 117--135, 1980.
+
+\bibitem{MVYZ}
+Anay Mehrotra, Grigoris Velegkas, Xifan Yu and Felix Zhou.
+\href{https://proceedings.mlr.press/v336/mehrotra26a.html}{Language generation with infinite contamination}.
+In S.~Hanneke and T.~Lattimore (eds.),
+\emph{Proceedings of the Thirty Ninth Conference on Learning Theory},
+PMLR \textbf{336}, 5053--5112, 2026.
+Definition~33, Appendix~D.1 before Theorem~37, and Appendices~F.5--F.6.
+\end{thebibliography}
+\end{document}
