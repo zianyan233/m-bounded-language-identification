@@ -1,5 +1,7 @@
 # Language identification under bounded displacement
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25225730.svg)](https://doi.org/10.5281/zenodo.25225730)
+
 [Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](lean/Displacement.lean#L468) · [Exact checks](verification/verify.py) · [Adversarial review](REVIEW.md)
 
 **Yuanhongde Wang** · [zianyan233](https://github.com/zianyan233) · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · Independent AI-assisted preprint
