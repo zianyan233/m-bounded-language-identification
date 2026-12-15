@@ -1,15 +1,23 @@
-STATUS: SOLVED
+# Verification and scope
 
-## Result
+**Problem source:** [COLT 2026 · Mehrotra, Velegkas, Yu and Zhou, Appendix D.1, p. 46, before Theorem 37](https://raw.githubusercontent.com/mlresearch/v336/main/assets/mehrotra26a/mehrotra26a.pdf#page=46).
 
-Theorem 1 of the [preprint](paper/main.pdf) answers the identification question before Theorem 37 in [COLT 2026, Appendix D.1](https://proceedings.mlr.press/v336/mehrotra26a.html). The finite witness need only separate proper sublanguages satisfying every rank inequality. Corollary 5 handles repetitions on both clocks. Theorem 6 gives the effective characterization under uniformly decidable membership and computable cutoffs. Proposition 7 realizes sharp open and closed thresholds with cofinite languages.
+Lean 4.33.1 checks the infinite-stream characterization for nondecreasing integer rank bounds B(n) ≥ n and both clocks. Effective learners, the first-occurrence reduction and parameter examples are paper arguments. Eight axiom reports use only standard axioms.
 
-## Evidence and limits
+The source and its [probe file](lean/Probe.lean) were compiled separately against the pinned Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474` with one worker and warnings treated as errors. Each named declaration in the [raw probe output](lean/axioms.log) depends only on a subset of `propext`, `Classical.choice` and `Quot.sound`. This is an axiom audit, not a replay of all Mathlib dependencies from scratch.
 
-* [Target](TARGET.md) records the exact question and a search through 15 December 2026. The search establishes no priority guarantee. Separate records for some other sprint lanes were unavailable.
-* [Lean 4 and Mathlib](lean/Displacement.lean) prove both directions for arbitrary monotone budgets dominating the identity and the elapsed-time reduction. [Locked build](lean/build.log), [audit](lean/audit.log) and [fresh kernel replay](lean/fresh.log) passed. There are no proof placeholders. All eight axiom reports contain only the three standard axioms.
-* [Exact Python checks](verification/verify.log) passed. These checks stress the finite combinatorics and illustrate the infinite theorem.
-* [Referee audit](REVIEW.md) supplies a separate adversarial construction and a different learner. No unresolved mathematical gap was found. This was a same-session reconstruction with machine checks. No external referee reviewed the manuscript.
-* The first-occurrence reduction, effective version and applications are proved on paper. The result concerns identification on complete noiseless presentations. The separate generation-density question is outside scope.
+The Python checks include 132 monotone budgets, 103,497 legal histories, 87,066 continuations, 94,088 examples of repaired early failures and 4,650 adversarial splices.
 
-This is a local independent preprint, with no claim of publication at COLT.
+## Reproduce
+
+From the repository root, with Lean via elan, Python 3.10+, Bash and a TeX installation:
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -I -B verification/verify.py | diff -u verification/verify.log -
+(cd lean && lake exe cache get $(awk '/^(public )?import Mathlib\./ {print $NF}' Displacement.lean))
+bash lean/verify.sh
+(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
+```
+
+The PDF is included. Rebuilding it can change its binary digest through metadata. The results are from an AI-assisted research preprint and have not been externally peer reviewed.

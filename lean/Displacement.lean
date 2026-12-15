@@ -1,7 +1,12 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finset.Range
-import Mathlib.Data.Set.Finite.Basic
-import Mathlib.Data.Nat.Find
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Finset.Range
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Data.Nat.Find
+import Mathlib.Tactic.Choose
+import Mathlib.Tactic.ByContra
+import Lean.Elab.Tactic.Omega
 
 /-!
 Identification from complete presentations with rank bounds.
@@ -10,6 +15,7 @@ The bound B can in particular be n ↦ ⌊M n⌋ for any real M ≥ 1.
 The flag d is true for injective streams and false for an elapsed clock with repeats.
 -/
 
+@[expose] public section
 namespace Displacement
 
 open Finset
@@ -513,14 +519,5 @@ theorem repeats (B : Budget) (C : Family) (inf : ∀ i, (C i).Infinite) :
   · intro tt i
     obtain ⟨T,u,v⟩ := tt i
     exact ⟨T,u,fun j s inc _ => v j s inc⟩
-
-#print axioms Displacement.characterization
-#print axioms Displacement.room_iff
-#print axioms Displacement.repeats
-#print axioms Displacement.sufficiency
-#print axioms Displacement.necessity
-#print axioms Displacement.locking
-#print axioms Displacement.continuation
-#print axioms Displacement.repair
 
 end Displacement

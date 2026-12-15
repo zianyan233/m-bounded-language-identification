@@ -1,0 +1,25 @@
+{
+  "title": "Language identification under bounded displacement",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "problemSources": [
+    {
+      "label": "COLT 2026 · Mehrotra, Velegkas, Yu and Zhou, Appendix D.1, p. 46, before Theorem 37",
+      "url": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/mehrotra26a/mehrotra26a.pdf#page=46"
+    }
+  ],
+  "abstract": "A finite tell-tale criterion characterizes identification from complete noiseless presentations whose canonical ranks eventually satisfy a displacement bound. For distinct examples, a rival sublanguage must fit the bound at every index to obstruct identification. If repetitions count toward elapsed time, the ordinary tell-tale condition is exact.",
+  "verification": "Lean 4.33.1 checks the infinite-stream characterization for nondecreasing integer rank bounds B(n) ≥ n and both clocks. Effective learners, the first-occurrence reduction and parameter examples are paper arguments. Eight axiom reports use only standard axioms.",
+  "aiDisclosure": "AI tools assisted research, writing, formalization and internal review. This is not external peer review.",
+  "github": "https://github.com/zianyan233/m-bounded-language-identification"
+}

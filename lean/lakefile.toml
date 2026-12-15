@@ -1,4 +1,4 @@
-name = "displacement"
+name = "Displacement"
 version = "1.0.0"
 defaultTargets = ["Displacement"]
 

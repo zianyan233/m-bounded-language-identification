@@ -1,12 +1,12 @@
 # Language identification under bounded displacement
 
-[Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](lean/Displacement.lean#L462) · [Exact checks](verification/verify.py) · [Adversarial review](REVIEW.md)
+[Paper (PDF)](paper/main.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](lean/Displacement.lean#L468) · [Exact checks](verification/verify.py) · [Adversarial review](REVIEW.md)
 
 **Yuanhongde Wang** · [zianyan233](https://github.com/zianyan233) · [ORCID 0009-0002-0915-1481](https://orcid.org/0009-0002-0915-1481) · Independent AI-assisted preprint
 
 **Which smaller languages can prevent identification?** Suppose every target word eventually appears, and the $n$th distinct example has target rank at most $Mn$ after finitely many exceptions. A smaller language can obstruct identification only if its $j$th word has rank at most $Mj$ in the larger language **at every index**, including the earliest ones.
 
-This answers the question immediately before Theorem 37 of Mehrotra, Velegkas, Yu and Zhou, [*Language Generation with Infinite Contamination*, COLT 2026](https://proceedings.mlr.press/v336/mehrotra26a.html), [Appendix D.1, PDF p. 46](https://raw.githubusercontent.com/mlresearch/v336/main/assets/mehrotra26a/mehrotra26a.pdf#page=46). See [TARGET.md](TARGET.md) for the text and literature check. The goal is eventual identification of the exact language from a complete, noiseless presentation.
+This answers the question immediately before Theorem 37 of Mehrotra, Velegkas, Yu and Zhou, [*Language Generation with Infinite Contamination*, COLT 2026](https://proceedings.mlr.press/v336/mehrotra26a.html), [Appendix D.1, PDF p. 46](https://raw.githubusercontent.com/mlresearch/v336/main/assets/mehrotra26a/mehrotra26a.pdf#page=46). See [TARGET.md](TARGET.md) for the text and literature check. The goal is eventual identification of the exact language from a complete, noiseless presentation. This is not the separate question on generation under noise.
 
 ## Exact answer
 
@@ -34,24 +34,10 @@ Take the positive integers and, for every $k\ge1$, the language obtained by dele
 | $k+2$ | $1\le M\le 2$ |
 | $(k+1)^2$ | Every finite $M\ge1$ |
 
-## Reproduction
+## Verification
 
-Run from the repository root with Bash, Python 3.10+, elan, Git and pdfLaTeX. The [manifest](lean/lake-manifest.json) pins Mathlib for Lean 4.33.1. The cache command retrieves the relevant Mathlib binaries on a fresh checkout.
+Lean 4.33.1 checks the infinite-stream characterization for nondecreasing integer rank bounds B(n) ≥ n and both clocks. Effective learners, the first-occurrence reduction and parameter examples are paper arguments. Eight axiom reports use only standard axioms.
 
-```sh
-python3 verification/verify.py | diff -u verification/verify.log -
-(cd lean && lake exe cache get Mathlib.Data.Finset.Card Mathlib.Data.Finset.Range Mathlib.Data.Set.Finite.Basic Mathlib.Data.Nat.Find)
-bash lean/build.sh
-bash lean/audit.sh
-(cd paper && pdflatex -halt-on-error main.tex && pdflatex -halt-on-error main.tex)
-```
+[Lean source](lean/Displacement.lean) · [Axiom report](lean/axioms.log) · [Exact checks](verification/verify.py) · [Recorded output](verification/verify.log) · [Scope and reproduction](STATUS.md)
 
-* [Lean](lean/Displacement.lean) proves the infinite-stream characterization for any nondecreasing integer budget $B(n)\ge n$, including $B(n)=\lfloor Mn\rfloor$. It covers both injective streams and repeats counted in elapsed time. [Build](lean/build.log) and [kernel replay](lean/audit.log) record a successful locked build and eight axiom reports using only `propext`, `Classical.choice` and `Quot.sound`.
-* [Python](verification/verify.py) performs exact finite searches and tests the learner on a countable example family. The [log](verification/verify.log) includes 87,066 legal continuations on feasible instances and 4,650 adversarial extensions restoring a full prefix.
-* [Review](REVIEW.md) gives a second derivation in this session. The effective version, first-occurrence reduction and parameter examples are proved in the paper. They are outside the Lean claim.
-
-An additional [fresh kernel replay](lean/fresh.log) checked the imported declarations as well. To reproduce that longer check, run `(cd lean && lake env leanchecker --fresh -v Displacement)` after building.
-
-The preprint has not undergone external peer review. AI assisted the research, proofs, writing and checks.
-
-[Status](STATUS.md) · [Citation](CITATION.cff) · [MIT license](LICENSE)
+AI tools assisted research, writing, formalization and internal review. This is not external peer review. [Citation](CITATION.cff) · [License](LICENSE)
